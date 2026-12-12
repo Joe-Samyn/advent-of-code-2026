@@ -4,11 +4,7 @@ import sys
 
 '''
 Note
-    - Create lookup matrix for ROYGBV and the distance between each of the values 
-    - Row = first value 
-    - Column = next value 
-    - Value at [row][col] = distance between them 
-    - add Value to distance 
+    - 
 '''
 
 
@@ -49,27 +45,37 @@ waypoint_matrix = [
     [1, 2, 3, 4, 5, 6]
 ]
 
-def swap(input: list[str], i: int, j: int) -> list[str]:
+def swap(input: list[str], i: int, j: int):
+    '''Swap element at index `i` with element at index `j`'''
+    temp = input[j]
+    input[j] = input[i]
+    input[i] = temp
 
-    # swap input[i] with input[j]
 
-    # return new list with swapped elements 
+def maximize_distance(input: list[str]) -> int:
+    input.insert(0, 'r')
 
-    pass
-
-def sort_by_distance(input: list[str]) -> list[str]:
     # Insertion sort based on distance from current item 
+    total_distance = 0
 
     # loop over input 
+    for index, element in enumerate(input):
 
+        max_dist = 0
         # loop over input + 1
+        for j in range(index+1, len(input)):
+            row = waypoint_lookup[element]
+            column = waypoint_lookup[input[j]]
+            distance = waypoint_matrix[row][column]
 
-            # search for greatest distance or distance of 6 
+            # Check for new maximum distance
+            if distance > max_dist:
+                max_dist = distance
+                swap(input, index+1, j)
 
-            # if found, swap index to greatest distance 
-        
-    # return sorted list 
-    pass
+        total_distance += max_dist
+
+    return total_distance
 
 
 def read_input(path: str) -> list[str]:
@@ -103,5 +109,10 @@ def calculate_distance_traveled(input: list[str]) -> int:
 path = sys.argv[1]
 input = read_input(path)
 
+# Calculate distance from original input 
 result = calculate_distance_traveled(input)
-print(result)
+print(f"Distance Traveled: {result}")
+
+# Maximize distance 
+max_result = maximize_distance(input)
+print(f"Maximum Distance: {max_result}")
